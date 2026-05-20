@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1e3a5f">
+<title>Kreditoren Hotel AG</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-logo">₣</div>
+      <h1>Kreditoren Hotel AG</h1>
+      <p class="login-sub" id="loginSub">Bitte vierstelligen PIN eingeben</p>
+    </div>
+    <form id="pinForm" autocomplete="off">
+      <div class="pin-row" id="pinRow">
+        <input type="password" inputmode="none" maxlength="1" pattern="[0-9]" autocomplete="off" data-i="0">
+        <input type="password" inputmode="none" maxlength="1" pattern="[0-9]" autocomplete="off" data-i="1">
+        <input type="password" inputmode="none" maxlength="1" pattern="[0-9]" autocomplete="off" data-i="2">
+        <input type="password" inputmode="none" maxlength="1" pattern="[0-9]" autocomplete="off" data-i="3">
+      </div>
+      <div class="login-msg" id="loginMsg"></div>
+      <div class="pin-keypad" id="pinKeypad">
+        <button type="button" class="key" data-digit="1">1</button>
+        <button type="button" class="key" data-digit="2">2</button>
+        <button type="button" class="key" data-digit="3">3</button>
+        <button type="button" class="key" data-digit="4">4</button>
+        <button type="button" class="key" data-digit="5">5</button>
+        <button type="button" class="key" data-digit="6">6</button>
+        <button type="button" class="key" data-digit="7">7</button>
+        <button type="button" class="key" data-digit="8">8</button>
+        <button type="button" class="key" data-digit="9">9</button>
+        <button type="button" class="key key-aux" data-action="backspace" aria-label="Löschen">⌫</button>
+        <button type="button" class="key" data-digit="0">0</button>
+        <button type="button" class="key key-aux" data-action="submit" aria-label="Bestätigen">⏎</button>
+      </div>
+      <button type="submit" class="btn primary" id="loginSubmit">Anmelden</button>
+    </form>
+    <div class="login-foot">
+      <button class="link-btn" id="forgotBtn" type="button">PIN vergessen? Backup wiederherstellen</button>
+    </div>
+  </div>
+  <div class="login-disclaimer">
+    Daten liegen verschlüsselt (AES-GCM, Schlüssel aus PIN via PBKDF2) im Browser-Speicher.
+    Kein Server – Daten verlassen dieses Gerät nicht. <strong>Backup regelmässig herunterladen.</strong>
+  </div>
+</div>
+
+<!-- ============ MAIN APP ============ -->
+<div id="appShell" class="app-shell hidden">
+  <header>
+    <div class="brand">
+      <h1>Kreditoren Hotel AG</h1>
+      <span class="version">v1.0</span>
+    </div>
+    <nav id="mainNav">
+      <button data-view="dashboard" class="nav-btn active">Dashboard</button>
+      <button data-view="kreditoren" class="nav-btn">Kreditoren</button>
+      <button data-view="plan" class="nav-btn">Zahlungsplan</button>
+      <button data-view="daten" class="nav-btn">Daten</button>
+    </nav>
+    <div class="header-actions">
+      <input type="search" id="globalSearch" placeholder="Suche Lieferant / RG-Nr …">
+      <button id="dataMenuBtn" title="Daten / Einstellungen">⋯</button>
+      <button id="lockBtn" title="Sperren">🔒</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <dialog id="modal">
+    <div id="modalContent"></div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+</div>
+
+<script src="pin-bootstrap.js" onerror="window.__PIN_BOOTSTRAP_MISSING__=true"></script>
+<script src="app.js"></script>
+</body>
+</html>
